@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Deee 🌻</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffeef6);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Slide container */
+.slide {
+    position: absolute;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: scale(0.9);
+    transition: 0.6s;
+    -webkit-transform: scale(0.9);
+}
+
+.slide.active {
+    opacity: 1;
+    transform: scale(1);
+    -webkit-transform: scale(1);
+}
+
+/* Text */
+h1 {
+    color: #ff5c8a;
+    margin: 10px 0;
+    font-size: 28px;
+}
+
+p {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+/* Buttons */
+button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    -webkit-transition: 0.3s;
+    -webkit-appearance: none;
+    appearance: none;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+}
+
+button:active {
+    opacity: 0.8;
+}
+
+.primary {
+    background: #ff5c8a;
+    color: white;
+}
+
+.secondary {
+    background: #ffc0d9;
+    color: #444;
+}
+
+/* Growing yes button */
+#yesBtn {
+    transition: 0.3s;
+    -webkit-transition: 0.3s;
+}
+
+/* Floating petals */
+.petal {
+    position: fixed;
+    top: -20px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    -webkit-animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        -webkit-transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@-webkit-keyframes fall {
+    to {
+        -webkit-transform: translateY(110vh) rotate(360deg);
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active" id="slide1">
+    <h1>Hieeee Deeeeee ✨</h1>
+    <button class="primary" onclick="nextSlide(2)">Hie 👋</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+    <p>
+        Happy Propose Day DEEE ✨<br><br>
+        Well as we discussed we'll go slowly ✨🌻 together in this journey.<br>
+        So not the right time to propose but...
+    </p>
+    <button class="primary" onclick="nextSlide(3)">But? 👀</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="slide3">
+    <h1>Will you accept this sunflower? 🌻</h1>
+    <button id="yesBtn" class="primary" onclick="celebrate()">Yes 💛</button>
+    <br/>
+    <button class="secondary" onclick="noClicked()">No 😶</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide" id="slide4">
+    <h1>YAYYYYY 🌻✨</h1>
+    <p>You just made this moment special 💛</p>
+</div>
+
+<script>
+let yesSize = 1;
+
+function nextSlide(num) {
+    document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+    document.getElementById("slide" + num).classList.add("active");
+}
+
+function noClicked() {
+    alert("Are you sure? Please say yes 🥺🌻");
+    yesSize += 0.2;
+    document.getElementById("yesBtn").style.transform = `scale(${yesSize})`;
+    document.getElementById("yesBtn").style.webkitTransform = `scale(${yesSize})`;
+}
+
+function celebrate() {
+    nextSlide(4);
+    createPetals();
+}
+
+function createPetals() {
+    for (let i = 0; i < 30; i++) {
+        let petal = document.createElement("div");
+        petal.innerHTML = "🌸";
+        petal.classList.add("petal");
+
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        petal.style.webkitAnimationDuration = (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(petal);
+
+        setTimeout(() => petal.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
